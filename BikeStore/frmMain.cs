@@ -109,5 +109,13 @@ namespace BikeStore
                 orderMgnt.ShowDialog(this);
             }
         }
+
+        private void productsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (frmProductManagement productMgnt = new frmProductManagement())
+            {
+                productMgnt.ShowDialog(this);
+            }
+        }
     }
 }

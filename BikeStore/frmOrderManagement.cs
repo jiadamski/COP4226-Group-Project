@@ -15,7 +15,6 @@ namespace BikeStore
         public frmOrderManagement()
         {
             InitializeComponent();
-            Shown += frmOrderManagement_Shown;
         }
 
         private void frmOrderManagement_Load(object sender, EventArgs e)
@@ -35,6 +34,14 @@ namespace BikeStore
             isInitializing = false;
         }
 
+        private void UpdateToolStripButtons()
+        {
+            bool hasSelection = dgvOrders.SelectedRows.Count > 0;
+
+            tsbEditOrder.Enabled = hasSelection;
+            tsbDeleteOrder.Enabled = hasSelection;
+            tsbUpdateStatus.Enabled = hasSelection;
+        }
         private void ConfigureOrdersGrid()
         {
             dgvOrders.ReadOnly = true;
@@ -134,13 +141,17 @@ namespace BikeStore
             tsslTotalOrders.Text = "Total Orders: " + dgvOrders.Rows.Count;
             tsslOrderStatus.Text = dgvOrders.SelectedRows.Count > 0
                 ? "Order Status: " + Convert.ToString(dgvOrders.SelectedRows[0].Cells["Status"].Value)
-                : "Order Status: None Selected";
+                : "Order Status: No Order Selected";
         }
 
         private void dgvOrders_SelectionChanged(object sender, EventArgs e)
         {
-            if (isLoadingOrders || isInitializing) return;
+            if (isLoadingOrders || isInitializing)
+                return;
+
             UpdateOrderStatusBar();
+            UpdateToolStripButtons();
+
             if (dgvOrders.SelectedRows.Count == 0)
             {
                 ClearReceipt();
@@ -344,11 +355,12 @@ namespace BikeStore
             txtOrderNumber.Clear();
             txtCustomer.Clear();
             cboOrderStatus.SelectedIndex = -1;
-
             dtpDateFrom.Checked = false;
             dtpDateTo.Checked = false;
 
+            EnableSearchButtons();
             ClearReceipt();
+            LoadOrders();
         }
         private bool ValidateSearchDates()
         {
@@ -358,8 +370,7 @@ namespace BikeStore
                 return false;
             }
 
-            if (dtpDateFrom.Checked &&
-                dtpDateFrom.Value.Date > dtpDateTo.Value.Date)
+            if (dtpDateFrom.Checked && dtpDateFrom.Value.Date > dtpDateTo.Value.Date)
             {
                 MessageBox.Show("The Date From cannot be later than the Date To. Please enter a valid date range.", "Invalid Date Range", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -390,8 +401,8 @@ namespace BikeStore
                     status = Convert.ToByte(cboOrderStatus.SelectedValue);
                 }
 
-                DateTime? dateFrom = dtpDateFrom.Checked  ? dtpDateFrom.Value.Date : (DateTime?)null;
-                DateTime? dateTo = dtpDateTo.Checked      ? dtpDateTo.Value.Date   : (DateTime?)null;
+                DateTime? dateFrom = dtpDateFrom.Checked ? dtpDateFrom.Value.Date : (DateTime?)null;
+                DateTime? dateTo = dtpDateTo.Checked ? dtpDateTo.Value.Date : (DateTime?)null;
 
                 var orders = Order.SearchOrders(orderNumber, customerName, status, dateFrom, dateTo);
 
@@ -406,6 +417,7 @@ namespace BikeStore
         private void BindOrders(List<Order> orders)
         {
             isLoadingOrders = true;
+
             try
             {
                 dgvOrders.DataSource = null;
@@ -419,14 +431,9 @@ namespace BikeStore
             {
                 isLoadingOrders = false;
                 UpdateOrderStatusBar();
+                UpdateToolStripButtons();
             }
         }
-
-        private void tsbUpdateShipping_ButtonClick(object sender, EventArgs e)
-        {
-
-        }
-
 
         private void ChangeSelectedOrderStatus(byte newStatus)
         {
@@ -437,7 +444,7 @@ namespace BikeStore
 
             string statusName = Order.GetStatusDescription(newStatus);
 
-            DialogResult result = MessageBox.Show($"Change the selected order status to {statusName}?", "Confirm Status Change", MessageBoxButtons.YesNo,  MessageBoxIcon.Question,   MessageBoxDefaultButton.Button2);
+            DialogResult result = MessageBox.Show($"Change the selected order status to {statusName}?", "Confirm Status Change", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 
             if (result != DialogResult.Yes)
                 return;
@@ -448,7 +455,7 @@ namespace BikeStore
 
                 LoadOrders();
 
-                MessageBox.Show($"Order status successfully changed to {statusName}.",  "Order Management", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Order status successfully changed to {statusName}.", "Order Management", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -465,7 +472,7 @@ namespace BikeStore
         {
             if (dgvOrders.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select an order first.", "Order Management", MessageBoxButtons.OK,  MessageBoxIcon.Warning);
+                MessageBox.Show("Please select an order first.", "Order Management", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
                 return null;
             }
@@ -483,10 +490,7 @@ namespace BikeStore
 
             string orderNumber = Convert.ToString(dgvOrders.SelectedRows[0].Cells["SalesOrderNumber"].Value);
 
-            DialogResult result = MessageBox.Show($"Are you sure you want to permanently delete order {orderNumber}?\n\n" + "This action cannot be undone.",  "Confirm Delete Order",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning,
-                MessageBoxDefaultButton.Button2);
+            DialogResult result = MessageBox.Show($"Are you sure you want to permanently delete order {orderNumber}?", "Confirm Delete Order", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (result != DialogResult.Yes)
                 return;
@@ -497,11 +501,11 @@ namespace BikeStore
 
                 LoadOrders();
 
-                MessageBox.Show($"Order {orderNumber} was deleted successfully.",  "Order Management",   MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Order {orderNumber} was deleted successfully.", "Order Management", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to delete order: " + ex.Message, "Order Management",  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Unable to delete order: " + ex.Message, "Order Management", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -572,7 +576,7 @@ namespace BikeStore
 
             if (!orderId.HasValue)
             {
-                MessageBox.Show("Please select an order to edit.", "Edit Order",  MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select an order to edit.", "Edit Order", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -595,7 +599,6 @@ namespace BikeStore
                 }
             }
         }
-
 
         private void SelectOrder(int orderId)
         {
@@ -626,5 +629,44 @@ namespace BikeStore
             }
         }
 
+        private void EnableSearchButtons()
+        {
+            if (!String.IsNullOrWhiteSpace(txtOrderNumber.Text) || !String.IsNullOrWhiteSpace(txtCustomer.Text) || cboOrderStatus.SelectedIndex != -1 || dtpDateFrom.Checked || dtpDateTo.Checked)
+            {
+                tsbSearchOrder.Enabled = true;
+                tsbClear.Enabled = true;
+                
+            }
+            else
+            {
+                tsbSearchOrder.Enabled = false;
+                tsbClear.Enabled = false;
+            }
+        }
+
+        private void txtOrderNumber_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomer_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void cboOrderStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void dtpDateFrom_ValueChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void dtpDateTo_ValueChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
     }
 }

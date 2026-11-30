@@ -22,7 +22,7 @@ namespace BikeStore
         {
             if (!dbUser.IsLoggedIn || dbUser.LoggedUser.Role != "Admin")
             {
-                MessageBox.Show("Administrator access is required.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Administrator access is required.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Stop);
 
                 Close();
 
@@ -126,7 +126,7 @@ namespace BikeStore
             dgvUsers.Columns["EmailAddress"].HeaderText = "Email Address";
             dgvUsers.Columns["Phone"].HeaderText = "Phone";
             dgvUsers.Columns["Role"].HeaderText = "Role";
-            dgvUsers.Columns["IsActive"].HeaderText = "Status";
+            dgvUsers.Columns["IsActive"].HeaderText = "Active";
             dgvUsers.Columns["LastLoginDate"].HeaderText = "Last Login";
             dgvUsers.Columns["LastLoginDate"].DefaultCellStyle.Format = "MM/dd/yyyy hh:mm tt";
 
@@ -189,14 +189,26 @@ namespace BikeStore
 
         private void tsbAdd_Click(object sender, EventArgs e)
         {
-            dbUser user = new dbUser();
-
-            using (frmUserDetails detailsForm = new frmUserDetails(user))
+            try
             {
-                if (detailsForm.ShowDialog(this) == DialogResult.OK)
+                this.Hide();
+                dbUser user = new dbUser();
+
+                using (frmUserDetails detailsForm = new frmUserDetails(user))
                 {
-                    LoadUsers();
+                    if (detailsForm.ShowDialog(this) == DialogResult.OK)
+                    {
+                        LoadUsers();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("The following error has occured:\n" + ex.Message, "Error Adding User", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Show();
             }
         }
 
@@ -204,12 +216,12 @@ namespace BikeStore
         {
             try
             {
+                this.Hide();
                 dbUser user = GetSelectedUser();
 
                 if (user == null)
                 {
                     MessageBox.Show("Please select a user.", "Invalid Selection", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     return;
                 }
 
@@ -224,6 +236,10 @@ namespace BikeStore
             catch (Exception ex)
             {
                 MessageBox.Show("The following error has occured:\n" + ex.Message, "Error Editing User", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Show();
             }
         }
 
@@ -246,14 +262,12 @@ namespace BikeStore
                 if (user == null)
                 {
                     MessageBox.Show("Please select a user.", "Invalid Selection", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     return;
                 }
 
                 if (user.UserId == dbUser.LoggedUser.UserId)
                 {
                     MessageBox.Show("You cannot delete your own account.", "Invalid Request", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     return;
                 }
 
@@ -265,7 +279,6 @@ namespace BikeStore
                 }
 
                 user.DeleteUser();
-
                 MessageBox.Show("User "+ user.Username + " was deleted successfully.", "Delete User", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 LoadUsers();
@@ -285,14 +298,12 @@ namespace BikeStore
                 if (user == null)
                 {
                     MessageBox.Show("Please select a user.", "Invalid Selection", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     return;
                 }
 
                 if (user.UserId == dbUser.LoggedUser.UserId)
                 {
                     MessageBox.Show("You cannot disable your own account.", "Invalid Request", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     return;
                 }
 

@@ -15,7 +15,6 @@ namespace BikeStore.Classes
         public string Status { get; set; }
         public decimal TotalDue { get; set; }
 
-        // Constructor for a new order
         public Order()
         {
             OrderDate = DateTime.Now;
@@ -24,13 +23,11 @@ namespace BikeStore.Classes
             TotalDue = 0;
         }
 
-        // Constructor for an existing order
         public Order(int salesOrderId) : this()
         {
             LoadOrder(salesOrderId);
         }
 
-        // Load one existing order
         public void LoadOrder(int salesOrderId)
         {
             using (BikeStoreEntities db = new BikeStoreEntities())
@@ -75,7 +72,6 @@ namespace BikeStore.Classes
             }
         }
 
-        // Retrieve all orders
         public static List<Order> GetOrders()
         {
             using (BikeStoreEntities db = new BikeStoreEntities())
@@ -136,16 +132,13 @@ namespace BikeStore.Classes
                         on order.CustomerID equals customer.CustomerID
                     select new { order, customer };
 
-                // Partial order number search
                 if (!string.IsNullOrWhiteSpace(orderNumber))
                 {
                     string value = orderNumber.Trim();
 
-                    query = query.Where(x =>
-                        x.order.SalesOrderNumber.Contains(value));
+                    query = query.Where(x => x.order.SalesOrderNumber.Contains(value));
                 }
 
-                // Partial customer name search
                 if (!string.IsNullOrWhiteSpace(customerName))
                 {
                     string value = customerName.Trim();
@@ -157,28 +150,21 @@ namespace BikeStore.Classes
                         x.customer.LastName.Contains(value));
                 }
 
-                // Exact status search
                 if (status.HasValue)
                 {
-                    query = query.Where(x =>
-                        x.order.Status == status.Value);
+                    query = query.Where(x => x.order.Status == status.Value);
                 }
 
-                // Date range
                 if (dateFrom.HasValue)
                 {
                     DateTime start = dateFrom.Value.Date;
-
-                    query = query.Where(x =>
-                        x.order.OrderDate >= start);
+                    query = query.Where(x => x.order.OrderDate >= start);
                 }
 
                 if (dateTo.HasValue)
                 {
                     DateTime endExclusive = dateTo.Value.Date.AddDays(1);
-
-                    query = query.Where(x =>
-                        x.order.OrderDate < endExclusive);
+                    query = query.Where(x => x.order.OrderDate < endExclusive);
                 }
 
                 return query
@@ -204,7 +190,6 @@ namespace BikeStore.Classes
             }
         }
 
-        // Convert status code into readable text
         public static string GetStatusDescription(byte status)
         {
             switch (status)
@@ -226,19 +211,15 @@ namespace BikeStore.Classes
 
             using (var db = new BikeStoreEntities())
             {
-                var order = db.SalesOrderHeaders
-                    .FirstOrDefault(o => o.SalesOrderID == salesOrderId);
-
+                var order = db.SalesOrderHeaders.FirstOrDefault(o => o.SalesOrderID == salesOrderId);
                 if (order == null)
                     throw new InvalidOperationException("Order not found.");
 
                 order.Status = newStatus;
-
                 if (newStatus == 5 && !order.ShipDate.HasValue)
                     order.ShipDate = DateTime.Today;
 
                 order.ModifiedDate = DateTime.Now;
-
                 db.SaveChanges();
             }
         }

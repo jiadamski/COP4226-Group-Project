@@ -64,20 +64,7 @@ namespace BikeStore
             dgvCustomers.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvCustomers.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(201, 207, 216);
             dgvCustomers.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(32, 36, 42);
-
-            dgvCustomers.RowHeadersVisible = true;
-            dgvCustomers.RowHeadersWidth = 85;
-            dgvCustomers.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dgvCustomers.RowHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dgvCustomers.RowHeadersDefaultCellStyle.Padding = new Padding(5, 0, 5, 0);
-            dgvCustomers.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dgvCustomers.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgvCustomers.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(201, 207, 216);
-            dgvCustomers.RowHeadersDefaultCellStyle.ForeColor = Color.FromArgb(32, 36, 42);
-            dgvCustomers.RowHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
-            dgvCustomers.RowHeadersDefaultCellStyle.Alignment =  DataGridViewContentAlignment.MiddleCenter;
-            dgvCustomers.RowHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254);
-            dgvCustomers.RowHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(32, 36, 42);
+            dgvCustomers.RowHeadersVisible = false;
         }
 
         private void LoadCustomers()
@@ -120,9 +107,8 @@ namespace BikeStore
 
         private void ConfigureColumns()
         {
-            dgvCustomers.Columns["CustomerId"].Visible = false;
-            dgvCustomers.TopLeftHeaderCell.Value = "ID";
-            dgvCustomers.TopLeftHeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvCustomers.Columns["CustomerId"].Visible = true;
+            dgvCustomers.Columns["CustomerId"].HeaderText = "ID";
             dgvCustomers.Columns["FirstName"].HeaderText = "First Name";
             dgvCustomers.Columns["MiddleName"].HeaderText = "Middle Name";
             dgvCustomers.Columns["LastName"].HeaderText = "Last Name";
@@ -130,7 +116,7 @@ namespace BikeStore
             dgvCustomers.Columns["EmailAddress"].HeaderText = "Email Address";
             dgvCustomers.Columns["Phone"].HeaderText = "Phone";
             dgvCustomers.Columns["SalesPerson"].HeaderText = "Salesperson";
-
+            dgvCustomers.Columns["CustomerId"].FillWeight = 40;
             dgvCustomers.Columns["FirstName"].FillWeight = 80;
             dgvCustomers.Columns["MiddleName"].FillWeight = 70;
             dgvCustomers.Columns["LastName"].FillWeight = 100;
@@ -139,9 +125,11 @@ namespace BikeStore
             dgvCustomers.Columns["Phone"].FillWeight = 100;
             dgvCustomers.Columns["SalesPerson"].FillWeight = 110;
 
-            foreach (DataGridViewRow row in dgvCustomers.Rows)
+            foreach (DataGridViewColumn column in dgvCustomers.Columns)
             {
-                row.HeaderCell.Value = Convert.ToString(row.Cells["CustomerId"].Value);
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
         }
 
@@ -157,6 +145,7 @@ namespace BikeStore
                         txtCustomerLastName.Text,
                         txtCustomerCompany.Text,
                         txtCustomerAddress.Text,
+                        mtxtCustomerPhone.Text,
                         txtCustomerEmail.Text
                     );
 
@@ -176,6 +165,7 @@ namespace BikeStore
             txtCustomerLastName.Clear();
             txtCustomerCompany.Clear();
             txtCustomerAddress.Clear();
+            mtxtCustomerPhone.Clear();
             txtCustomerEmail.Clear();
 
             LoadCustomers();
@@ -218,6 +208,7 @@ namespace BikeStore
         private void tsbClear_Click(object sender, EventArgs e)
         {
             ClearSearch();
+            EnableSearchButtons();
         }
 
         private void tsbRefresh_Click(object sender, EventArgs e)
@@ -246,15 +237,13 @@ namespace BikeStore
                 return;
             }
 
-            using (frmCustomerDetails form =
-                new frmCustomerDetails(customer.CustomerId))
+            using (frmCustomerDetails form = new frmCustomerDetails(customer.CustomerId))
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
                 {
                     LoadCustomers();
                 }
             }
-
         }
 
         private void tsbDelete_Click(object sender, EventArgs e)
@@ -266,10 +255,7 @@ namespace BikeStore
                 if (customer == null)
                     return;
 
-                DialogResult result = MessageBox.Show("Are you sure you want to permanently delete " + customer.GetFullName() + "?", "Delete Customer",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning,
-                    MessageBoxDefaultButton.Button2);
+                DialogResult result = MessageBox.Show("Are you sure you want to permanently delete " + customer.GetFullName() + "?", "Delete Customer", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
                 if (result != DialogResult.Yes)
                     return;
@@ -289,6 +275,70 @@ namespace BikeStore
         private void tsbClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void EnableSearchButtons()
+        {
+            if (!String.IsNullOrEmpty(txtCustomerID.Text) || !String.IsNullOrWhiteSpace(txtCustomerFirstName.Text) || !String.IsNullOrWhiteSpace(txtCustomerMiddleName.Text) || !String.IsNullOrWhiteSpace(txtCustomerLastName.Text) || !String.IsNullOrWhiteSpace(txtCustomerCompany.Text) || !String.IsNullOrWhiteSpace(txtCustomerAddress.Text) || mtxtCustomerPhone.MaskedTextProvider.AssignedEditPositionCount > 0 || !String.IsNullOrWhiteSpace(txtCustomerEmail.Text))
+            {
+                tsbSearch.Enabled = true;
+                tsbClear.Enabled = true;
+            }
+            else
+            {
+                tsbSearch.Enabled = false;
+                tsbClear.Enabled = false;
+            }
+        }
+
+        private void txtCustomerID_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerFirstName_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerMiddleName_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerLastName_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerCompany_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerAddress_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerEmail_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void mtxtCustomerPhone_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void mtxtCustomerPhone_TextChanged(object sender, EventArgs e)
+        {
+            EnableSearchButtons();
+        }
+
+        private void txtCustomerID_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = !char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar);
         }
     }
 }

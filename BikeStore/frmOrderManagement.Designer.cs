@@ -105,6 +105,7 @@
             this.lblRcptSubTitle = new System.Windows.Forms.Label();
             this.lblReceiptTitle = new System.Windows.Forms.Label();
             this.lblStoreName = new System.Windows.Forms.Label();
+            this.tslSeparator = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsOrders.SuspendLayout();
             this.statusStripOrders.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
@@ -156,6 +157,7 @@
             // 
             // tsbEditOrder
             // 
+            this.tsbEditOrder.Enabled = false;
             this.tsbEditOrder.Image = global::BikeStore.Properties.Resources.edit;
             this.tsbEditOrder.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbEditOrder.Name = "tsbEditOrder";
@@ -170,6 +172,7 @@
             // 
             // tsbDeleteOrder
             // 
+            this.tsbDeleteOrder.Enabled = false;
             this.tsbDeleteOrder.Image = global::BikeStore.Properties.Resources.delete;
             this.tsbDeleteOrder.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbDeleteOrder.Name = "tsbDeleteOrder";
@@ -184,6 +187,7 @@
             // 
             // tsbSearchOrder
             // 
+            this.tsbSearchOrder.Enabled = false;
             this.tsbSearchOrder.Image = global::BikeStore.Properties.Resources.search_exact;
             this.tsbSearchOrder.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbSearchOrder.Name = "tsbSearchOrder";
@@ -198,11 +202,12 @@
             // 
             // tsbClear
             // 
+            this.tsbClear.Enabled = false;
             this.tsbClear.Image = global::BikeStore.Properties.Resources.clear_exact;
             this.tsbClear.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbClear.Name = "tsbClear";
-            this.tsbClear.Size = new System.Drawing.Size(87, 22);
-            this.tsbClear.Text = "Clear Fields";
+            this.tsbClear.Size = new System.Drawing.Size(92, 22);
+            this.tsbClear.Text = "Clear Search";
             this.tsbClear.Click += new System.EventHandler(this.tsbClear_Click);
             // 
             // toolStripSeparator4
@@ -219,6 +224,7 @@
             this.rejectedToolStripMenuItem,
             this.shippedToolStripMenuItem,
             this.cancelledToolStripMenuItem});
+            this.tsbUpdateStatus.Enabled = false;
             this.tsbUpdateStatus.Image = global::BikeStore.Properties.Resources.shipping_status_simple;
             this.tsbUpdateStatus.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbUpdateStatus.Name = "tsbUpdateStatus";
@@ -291,14 +297,15 @@
             this.tsbClose.Image = global::BikeStore.Properties.Resources.exit_matched;
             this.tsbClose.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbClose.Name = "tsbClose";
-            this.tsbClose.Size = new System.Drawing.Size(45, 22);
-            this.tsbClose.Text = "Exit";
+            this.tsbClose.Size = new System.Drawing.Size(106, 22);
+            this.tsbClose.Text = "Return to Main";
             this.tsbClose.Click += new System.EventHandler(this.tsbClose_Click);
             // 
             // statusStripOrders
             // 
             this.statusStripOrders.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsslTotalOrders,
+            this.tslSeparator,
             this.tsslOrderStatus});
             this.statusStripOrders.Location = new System.Drawing.Point(0, 839);
             this.statusStripOrders.Name = "statusStripOrders";
@@ -377,6 +384,7 @@
             this.cboOrderStatus.Name = "cboOrderStatus";
             this.cboOrderStatus.Size = new System.Drawing.Size(121, 21);
             this.cboOrderStatus.TabIndex = 12;
+            this.cboOrderStatus.SelectedIndexChanged += new System.EventHandler(this.cboOrderStatus_SelectedIndexChanged);
             // 
             // txtCustomer
             // 
@@ -384,6 +392,7 @@
             this.txtCustomer.Name = "txtCustomer";
             this.txtCustomer.Size = new System.Drawing.Size(282, 20);
             this.txtCustomer.TabIndex = 11;
+            this.txtCustomer.TextChanged += new System.EventHandler(this.txtCustomer_TextChanged);
             // 
             // txtOrderNumber
             // 
@@ -391,6 +400,7 @@
             this.txtOrderNumber.Name = "txtOrderNumber";
             this.txtOrderNumber.Size = new System.Drawing.Size(121, 20);
             this.txtOrderNumber.TabIndex = 10;
+            this.txtOrderNumber.TextChanged += new System.EventHandler(this.txtOrderNumber_TextChanged);
             // 
             // lblStatus
             // 
@@ -441,6 +451,7 @@
             this.dtpDateTo.ShowCheckBox = true;
             this.dtpDateTo.Size = new System.Drawing.Size(168, 20);
             this.dtpDateTo.TabIndex = 8;
+            this.dtpDateTo.ValueChanged += new System.EventHandler(this.dtpDateTo_ValueChanged);
             // 
             // lblDateTo
             // 
@@ -469,6 +480,7 @@
             this.dtpDateFrom.ShowCheckBox = true;
             this.dtpDateFrom.Size = new System.Drawing.Size(168, 20);
             this.dtpDateFrom.TabIndex = 7;
+            this.dtpDateFrom.ValueChanged += new System.EventHandler(this.dtpDateFrom_ValueChanged);
             // 
             // pictureBox1
             // 
@@ -539,7 +551,7 @@
             this.lblCCApprovalCode_1.Name = "lblCCApprovalCode_1";
             this.lblCCApprovalCode_1.Size = new System.Drawing.Size(100, 13);
             this.lblCCApprovalCode_1.TabIndex = 35;
-            this.lblCCApprovalCode_1.Text = "74125676";
+            this.lblCCApprovalCode_1.Text = "[ApprovalCode]";
             this.lblCCApprovalCode_1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblCCApprovalCode
@@ -590,7 +602,7 @@
             this.lblRcptTotalDue_1.Name = "lblRcptTotalDue_1";
             this.lblRcptTotalDue_1.Size = new System.Drawing.Size(100, 35);
             this.lblRcptTotalDue_1.TabIndex = 30;
-            this.lblRcptTotalDue_1.Text = "$15.00";
+            this.lblRcptTotalDue_1.Text = "$0.00";
             this.lblRcptTotalDue_1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblRcptShipping_1
@@ -599,7 +611,7 @@
             this.lblRcptShipping_1.Name = "lblRcptShipping_1";
             this.lblRcptShipping_1.Size = new System.Drawing.Size(100, 13);
             this.lblRcptShipping_1.TabIndex = 29;
-            this.lblRcptShipping_1.Text = "$15.00";
+            this.lblRcptShipping_1.Text = "$0.00";
             this.lblRcptShipping_1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblRcptTax_1
@@ -608,7 +620,7 @@
             this.lblRcptTax_1.Name = "lblRcptTax_1";
             this.lblRcptTax_1.Size = new System.Drawing.Size(100, 13);
             this.lblRcptTax_1.TabIndex = 28;
-            this.lblRcptTax_1.Text = "$67.20";
+            this.lblRcptTax_1.Text = "$0.00";
             this.lblRcptTax_1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblRcptSubtotal_1
@@ -617,7 +629,7 @@
             this.lblRcptSubtotal_1.Name = "lblRcptSubtotal_1";
             this.lblRcptSubtotal_1.Size = new System.Drawing.Size(100, 13);
             this.lblRcptSubtotal_1.TabIndex = 27;
-            this.lblRcptSubtotal_1.Text = "$960.00";
+            this.lblRcptSubtotal_1.Text = "$0.00";
             this.lblRcptSubtotal_1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblRcptThankyou
@@ -699,9 +711,9 @@
             this.lblRcptShipDate_1.AutoSize = true;
             this.lblRcptShipDate_1.Location = new System.Drawing.Point(230, 136);
             this.lblRcptShipDate_1.Name = "lblRcptShipDate_1";
-            this.lblRcptShipDate_1.Size = new System.Drawing.Size(65, 13);
+            this.lblRcptShipDate_1.Size = new System.Drawing.Size(57, 13);
             this.lblRcptShipDate_1.TabIndex = 17;
-            this.lblRcptShipDate_1.Text = "06/12/2026";
+            this.lblRcptShipDate_1.Text = "[ShipDate]";
             // 
             // lblRcptShipDate
             // 
@@ -761,9 +773,9 @@
             this.lblRcptCustomerName_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRcptCustomerName_1.Location = new System.Drawing.Point(23, 179);
             this.lblRcptCustomerName_1.Name = "lblRcptCustomerName_1";
-            this.lblRcptCustomerName_1.Size = new System.Drawing.Size(70, 13);
+            this.lblRcptCustomerName_1.Size = new System.Drawing.Size(85, 13);
             this.lblRcptCustomerName_1.TabIndex = 10;
-            this.lblRcptCustomerName_1.Text = "Daniel Adrian";
+            this.lblRcptCustomerName_1.Text = "[CustomerName]";
             // 
             // lblRcptCustomerName
             // 
@@ -780,9 +792,9 @@
             this.lblRcptStatus_1.AutoSize = true;
             this.lblRcptStatus_1.Location = new System.Drawing.Point(144, 136);
             this.lblRcptStatus_1.Name = "lblRcptStatus_1";
-            this.lblRcptStatus_1.Size = new System.Drawing.Size(46, 13);
+            this.lblRcptStatus_1.Size = new System.Drawing.Size(69, 13);
             this.lblRcptStatus_1.TabIndex = 8;
-            this.lblRcptStatus_1.Text = "Shipped";
+            this.lblRcptStatus_1.Text = "[OrderStatus]";
             // 
             // lblRcptStatus
             // 
@@ -800,9 +812,9 @@
             this.lblRcptOrderDate_1.AutoSize = true;
             this.lblRcptOrderDate_1.Location = new System.Drawing.Point(19, 136);
             this.lblRcptOrderDate_1.Name = "lblRcptOrderDate_1";
-            this.lblRcptOrderDate_1.Size = new System.Drawing.Size(65, 13);
+            this.lblRcptOrderDate_1.Size = new System.Drawing.Size(62, 13);
             this.lblRcptOrderDate_1.TabIndex = 6;
-            this.lblRcptOrderDate_1.Text = "06/01/2026";
+            this.lblRcptOrderDate_1.Text = "[OrderDate]";
             // 
             // lblRcptOrderDate
             // 
@@ -822,7 +834,7 @@
             this.lblRcptOrder_1.Name = "lblRcptOrder_1";
             this.lblRcptOrder_1.Size = new System.Drawing.Size(140, 20);
             this.lblRcptOrder_1.TabIndex = 4;
-            this.lblRcptOrder_1.Text = "Order Number";
+            this.lblRcptOrder_1.Text = "[Order Number]";
             this.lblRcptOrder_1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lblRcptOrder
@@ -863,6 +875,12 @@
             this.lblStoreName.TabIndex = 0;
             this.lblStoreName.Text = "BIKE STORE";
             // 
+            // tslSeparator
+            // 
+            this.tslSeparator.Name = "tslSeparator";
+            this.tslSeparator.Size = new System.Drawing.Size(10, 17);
+            this.tslSeparator.Text = "|";
+            // 
             // frmOrderManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -882,6 +900,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Bike Store | Order Management";
             this.Load += new System.EventHandler(this.frmOrderManagement_Load);
+            this.Shown += new System.EventHandler(this.frmOrderManagement_Shown);
             this.tsOrders.ResumeLayout(false);
             this.tsOrders.PerformLayout();
             this.statusStripOrders.ResumeLayout(false);
@@ -979,5 +998,6 @@
         private System.Windows.Forms.ToolStripMenuItem rejectedToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem shippedToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cancelledToolStripMenuItem;
+        private System.Windows.Forms.ToolStripStatusLabel tslSeparator;
     }
 }

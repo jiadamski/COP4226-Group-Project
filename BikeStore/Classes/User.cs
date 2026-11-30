@@ -8,23 +8,14 @@ namespace BikeStore.Classes
     public class User : Person
     {
         public static User LoggedUser { get; private set; }
-
         public static bool IsLoggedIn => LoggedUser != null && LoggedUser.IsAuthenticated;
-
         public int UserId { get; private set; }
-
         public string Username { get; set; }
-
         public string Role { get; set; }
-
         public bool IsActive { get; set; }
-
         public bool IsAuthenticated { get; private set; }
-
         public DateTime CreatedDate { get; private set; }
-
         public DateTime ModifiedDate { get; private set; }
-
         public DateTime? LastLoginDate { get; private set; }
 
         public User()
@@ -79,7 +70,6 @@ namespace BikeStore.Classes
             using (var db = new BikeStoreEntities())
             {
                 var user = db.Users.Find(LoggedUser.UserId);
-
                 if (user == null || !user.IsActive || user.Role != "Admin")
                 {
                     throw new UnauthorizedAccessException("Administrator access is required.");
@@ -91,20 +81,17 @@ namespace BikeStore.Classes
         {
             if (string.IsNullOrWhiteSpace(Username))
             {
-                throw new ArgumentException(
-                    "Username is required.");
+                throw new ArgumentException("Username is required.");
             }
 
             if (string.IsNullOrWhiteSpace(FirstName))
             {
-                throw new ArgumentException(
-                    "First name is required.");
+                throw new ArgumentException("First name is required.");
             }
 
             if (string.IsNullOrWhiteSpace(LastName))
             {
-                throw new ArgumentException(
-                    "Last name is required.");
+                throw new ArgumentException("Last name is required.");
             }
 
             if (Role != "Admin" && Role != "Employee")
@@ -162,27 +149,20 @@ namespace BikeStore.Classes
 
             if (newPassword != null &&
                 (string.IsNullOrWhiteSpace(newPassword) ||
-                 newPassword.Length < 8 ||
+                 newPassword.Length < 12 ||
                  newPassword.Any(char.IsWhiteSpace)))
             {
-                throw new ArgumentException(
-                    "Password must be at least 8 characters without spaces.");
+                throw new ArgumentException("Password must be at least 12 characters without spaces.");
             }
 
             using (var db = new BikeStoreEntities())
             {
-                var user = db.Users.Find(UserId)
-                    ?? throw new InvalidOperationException(
-                        "User not found.");
-
-                bool exists = db.Users.Any(u =>
-                    u.Username == Username &&
-                    u.UserID != UserId);
+                var user = db.Users.Find(UserId) ?? throw new InvalidOperationException("User not found.");
+                bool exists = db.Users.Any(u => u.Username == Username && u.UserID != UserId);
 
                 if (exists)
                 {
-                    throw new InvalidOperationException(
-                        "Username already exists.");
+                    throw new InvalidOperationException("Username already exists.");
                 }
 
                 user.Username = Username;
@@ -194,18 +174,13 @@ namespace BikeStore.Classes
                 user.Role = Role;
                 user.IsActive = IsActive;
 
-                // Update password only when requested.
                 if (newPassword != null)
                 {
-                    user.PasswordHash =
-                        BCrypt.Net.BCrypt.HashPassword(newPassword);
+                    user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
                 }
 
                 user.ModifiedDate = DateTime.Now;
-
-                // Save all changes together.
                 db.SaveChanges();
-
                 ModifiedDate = user.ModifiedDate;
             }
         }
@@ -217,15 +192,12 @@ namespace BikeStore.Classes
 
             if (UserId == LoggedUser.UserId)
             {
-                throw new InvalidOperationException(
-                    "You cannot delete your own account.");
+                throw new InvalidOperationException("You cannot delete your own account.");
             }
 
             using (var db = new BikeStoreEntities())
             {
-                var user = db.Users.Find(UserId)
-                    ?? throw new InvalidOperationException(
-                        "User not found.");
+                var user = db.Users.Find(UserId) ?? throw new InvalidOperationException("User not found.");
 
                 if (user.Role == "Admin" && user.IsActive)
                 {
@@ -238,7 +210,6 @@ namespace BikeStore.Classes
                 }
 
                 db.Users.Remove(user);
-
                 db.SaveChanges();
             }
         }
@@ -290,7 +261,6 @@ namespace BikeStore.Classes
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
                 user.ModifiedDate = DateTime.Now;
                 db.SaveChanges();
-
                 ModifiedDate = user.ModifiedDate;
 
                 return true;
@@ -310,9 +280,7 @@ namespace BikeStore.Classes
                 foreach (var dbUser in dbUsers)
                 {
                     User user = new User();
-
                     user.LoadUserInformation(dbUser);
-
                     users.Add(user);
                 }
 

@@ -11,17 +11,11 @@ namespace BikeStore.Classes
     {
         public int CustomerId { get; private set; }
         public string Title { get; set; }
-
         public string Suffix { get; set; }
-
         public string CompanyName { get; set; }
-
         public string SalesPerson { get; set; }
-
         public bool NameStyle { get; set; }
-
         public DateTime ModifiedDate { get; private set; }
-
         public List<CustomerAddressInfo> Addresses { get; private set; } = new List<CustomerAddressInfo>();
 
         public Customer()
@@ -44,9 +38,7 @@ namespace BikeStore.Classes
                 foreach (var record in dbCustomers)
                 {
                     Customer customer = new Customer();
-
                     customer.LoadCustomerInfo(record);
-
                     customers.Add(customer);
                 }
 
@@ -60,7 +52,6 @@ namespace BikeStore.Classes
             using (BikeStoreEntities db = new BikeStoreEntities())
             {
                 dbCustomer customer = db.Customers.FirstOrDefault(c => c.CustomerID == customerId);
-
                 if (customer == null)
                 {
                     throw new Exception("Customer not found.");
@@ -74,27 +65,16 @@ namespace BikeStore.Classes
         private void LoadCustomerInfo(dbCustomer customer)
         {
             CustomerId = customer.CustomerID;
-
             NameStyle = customer.NameStyle;
-
             Title = customer.Title;
-
             FirstName = customer.FirstName;
-
             MiddleName = customer.MiddleName;
-
             LastName = customer.LastName;
-
             Suffix = customer.Suffix;
-
             CompanyName = customer.CompanyName;
-
             SalesPerson = customer.SalesPerson;
-
             EmailAddress = customer.EmailAddress;
-
             Phone = customer.Phone;
-
             ModifiedDate = customer.ModifiedDate;
         }
 
@@ -104,8 +84,7 @@ namespace BikeStore.Classes
 
             if (Addresses == null || Addresses.Count == 0)
             {
-                throw new Exception(
-                    "Please add at least one address before saving the customer.");
+                throw new Exception("Please add at least one address before saving the customer.");
             }
 
             foreach (CustomerAddressInfo address in Addresses)
@@ -117,8 +96,7 @@ namespace BikeStore.Classes
                     string.IsNullOrWhiteSpace(address.CountryRegion) ||
                     string.IsNullOrWhiteSpace(address.PostalCode))
                 {
-                    throw new Exception(
-                        "Please complete all required fields for every address.");
+                    throw new Exception("Please complete all required fields for every address.");
                 }
             }
 
@@ -127,7 +105,6 @@ namespace BikeStore.Classes
             {
                 try
                 {
-                    // Create customer
                     dbCustomer customer = new dbCustomer();
 
                     customer.NameStyle = NameStyle;
@@ -141,23 +118,18 @@ namespace BikeStore.Classes
                     customer.EmailAddress = EmailAddress;
                     customer.Phone = Phone;
 
-                    // Required AdventureWorks customer fields
                     string password = Guid.NewGuid().ToString("N");
                     string salt = BCrypt.Net.BCrypt.GenerateSalt();
 
-                    customer.PasswordHash =
-                        BCrypt.Net.BCrypt.HashPassword(password, salt);
+                    customer.PasswordHash = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
                     customer.PasswordSalt = salt.Substring(0, 10);
                     customer.rowguid = Guid.NewGuid();
                     customer.ModifiedDate = DateTime.Now;
 
                     db.Customers.Add(customer);
-
-                    // Generate CustomerID
                     db.SaveChanges();
 
-                    // Save each address and its customer relationship
                     foreach (CustomerAddressInfo addressInfo in Addresses)
                     {
                         Address address = new Address
@@ -189,8 +161,6 @@ namespace BikeStore.Classes
                     }
 
                     db.SaveChanges();
-
-                    // Commit customer and addresses together
                     transaction.Commit();
 
                     LoadCustomerInfo(customer);
@@ -207,14 +177,12 @@ namespace BikeStore.Classes
         {
             ValidateCustomerInfo();
 
-            // Require at least one address
             if (Addresses == null || Addresses.Count == 0)
             {
                 throw new Exception(
                     "Please add at least one address before saving.");
             }
 
-            // Validate all addresses
             foreach (CustomerAddressInfo info in Addresses)
             {
                 if (string.IsNullOrWhiteSpace(info.AddressType) ||
@@ -224,8 +192,7 @@ namespace BikeStore.Classes
                     string.IsNullOrWhiteSpace(info.CountryRegion) ||
                     string.IsNullOrWhiteSpace(info.PostalCode))
                 {
-                    throw new Exception(
-                        "Please complete all required address fields.");
+                    throw new Exception("Please complete all required address fields.");
                 }
             }
 
@@ -234,13 +201,11 @@ namespace BikeStore.Classes
             {
                 try
                 {
-                    dbCustomer customer = db.Customers
-                        .FirstOrDefault(c => c.CustomerID == CustomerId);
+                    dbCustomer customer = db.Customers.FirstOrDefault(c => c.CustomerID == CustomerId);
 
                     if (customer == null)
                         throw new Exception("Customer not found.");
 
-                    // Update customer information
                     customer.NameStyle = NameStyle;
                     customer.Title = Title;
                     customer.FirstName = FirstName;
@@ -253,12 +218,10 @@ namespace BikeStore.Classes
                     customer.Phone = Phone;
                     customer.ModifiedDate = DateTime.Now;
 
-                    // Get current customer-address relationships
                     var existingLinks = db.CustomerAddresses
                         .Where(ca => ca.CustomerID == CustomerId)
                         .ToList();
 
-                    // Remove relationships deleted from the form
                     foreach (var link in existingLinks)
                     {
                         bool stillExists = Addresses.Any(a =>
@@ -270,12 +233,10 @@ namespace BikeStore.Classes
                         }
                     }
 
-                    // Add or update addresses
                     foreach (CustomerAddressInfo info in Addresses)
                     {
                         if (info.AddressId == 0)
                         {
-                            // New address
                             Address newAddress = new Address
                             {
                                 AddressLine1 = info.AddressLine1,
@@ -291,7 +252,6 @@ namespace BikeStore.Classes
                             db.Addresses.Add(newAddress);
                             db.SaveChanges();
 
-                            // Create customer-address relationship
                             CustomerAddress newLink = new CustomerAddress
                             {
                                 CustomerID = CustomerId,
@@ -305,34 +265,27 @@ namespace BikeStore.Classes
                         }
                         else
                         {
-                            // Existing address
                             var link = existingLinks.FirstOrDefault(
                                 ca => ca.AddressID == info.AddressId);
 
                             if (link == null)
                             {
-                                throw new Exception(
-                                    "Address relationship not found.");
+                                throw new Exception("Address relationship not found.");
                             }
 
-                            Address address = db.Addresses
-                                .FirstOrDefault(a =>
-                                    a.AddressID == info.AddressId);
+                            Address address = db.Addresses.FirstOrDefault(a => a.AddressID == info.AddressId);
 
                             if (address == null)
                             {
                                 throw new Exception("Address not found.");
                             }
 
-                            // Check whether another customer uses this address
                             bool isShared = db.CustomerAddresses.Any(ca =>
                                 ca.AddressID == info.AddressId &&
                                 ca.CustomerID != CustomerId);
 
                             if (isShared)
                             {
-                                // Create a separate address to avoid
-                                // modifying another customer's information
                                 Address replacement = new Address
                                 {
                                     AddressLine1 = info.AddressLine1,
@@ -348,7 +301,6 @@ namespace BikeStore.Classes
                                 db.Addresses.Add(replacement);
                                 db.SaveChanges();
 
-                                // Replace the relationship
                                 db.CustomerAddresses.Remove(link);
 
                                 db.CustomerAddresses.Add(
@@ -363,7 +315,6 @@ namespace BikeStore.Classes
                             }
                             else
                             {
-                                // Update existing address
                                 address.AddressLine1 = info.AddressLine1;
                                 address.AddressLine2 = info.AddressLine2;
                                 address.City = info.City;
@@ -371,18 +322,13 @@ namespace BikeStore.Classes
                                 address.CountryRegion = info.CountryRegion;
                                 address.PostalCode = info.PostalCode;
                                 address.ModifiedDate = DateTime.Now;
-
-                                // Update relationship type
                                 link.AddressType = info.AddressType;
                                 link.ModifiedDate = DateTime.Now;
                             }
                         }
                     }
 
-                    // Save all changes
                     db.SaveChanges();
-
-                    // Commit everything together
                     transaction.Commit();
 
                     LoadCustomerInfo(customer);
@@ -400,53 +346,41 @@ namespace BikeStore.Classes
         {
             using (BikeStoreEntities db = new BikeStoreEntities())
             {
-                dbCustomer customer = db.Customers
-                    .FirstOrDefault(c => c.CustomerID == CustomerId);
+                dbCustomer customer = db.Customers.FirstOrDefault(c => c.CustomerID == CustomerId);
 
                 if (customer == null)
                 {
                     throw new Exception("Customer not found.");
                 }
 
-                // Check if customer has existing orders
                 bool hasOrders = db.SalesOrderHeaders
                     .Any(o => o.CustomerID == CustomerId);
 
                 if (hasOrders)
                 {
-                    throw new Exception(
-                        "This customer cannot be deleted because " +
-                        "they have existing sales orders.");
+                    throw new Exception("This customer cannot be deleted because " + "they have existing sales orders.");
                 }
 
-                // Check if customer has associated addresses
-                bool hasAddresses = db.CustomerAddresses
-                    .Any(a => a.CustomerID == CustomerId);
+                bool hasAddresses = db.CustomerAddresses.Any(a => a.CustomerID == CustomerId);
 
                 if (hasAddresses)
                 {
-                    throw new Exception(
-                        "This customer cannot be deleted because " +
-                        "they have associated addresses.");
+                    throw new Exception("This customer cannot be deleted because " + "they have associated addresses.");
                 }
 
                 db.Customers.Remove(customer);
-
                 db.SaveChanges();
 
                 CustomerId = 0;
             }
         }
 
-
-
-        public static List<Customer> SearchCustomers(string customerId = "", string firstName = "", string middleName = "", string lastName = "", string companyName = "", string address = "", string emailAddress = "")
+        public static List<Customer> SearchCustomers(string customerId = "", string firstName = "", string middleName = "", string lastName = "", string companyName = "", string address = "", string phone = "", string emailAddress = "")
         {
             using (BikeStoreEntities db = new BikeStoreEntities())
             {
                 var query = db.Customers.AsQueryable();
 
-                // Search by Customer ID
                 if (!string.IsNullOrWhiteSpace(customerId))
                 {
                     int id;
@@ -459,7 +393,6 @@ namespace BikeStore.Classes
                     query = query.Where(c => c.CustomerID == id);
                 }
 
-                // Search by First Name
                 if (!string.IsNullOrWhiteSpace(firstName))
                 {
                     string value = firstName.Trim();
@@ -468,7 +401,6 @@ namespace BikeStore.Classes
                         c.FirstName.Contains(value));
                 }
 
-                // Search by Middle Name
                 if (!string.IsNullOrWhiteSpace(middleName))
                 {
                     string value = middleName.Trim();
@@ -478,7 +410,6 @@ namespace BikeStore.Classes
                         c.MiddleName.Contains(value));
                 }
 
-                // Search by Last Name
                 if (!string.IsNullOrWhiteSpace(lastName))
                 {
                     string value = lastName.Trim();
@@ -487,7 +418,6 @@ namespace BikeStore.Classes
                         c.LastName.Contains(value));
                 }
 
-                // Search by Company Name
                 if (!string.IsNullOrWhiteSpace(companyName))
                 {
                     string value = companyName.Trim();
@@ -497,7 +427,6 @@ namespace BikeStore.Classes
                         c.CompanyName.Contains(value));
                 }
 
-                // Search all customer street addresses
                 if (!string.IsNullOrWhiteSpace(address))
                 {
                     string value = address.Trim();
@@ -517,7 +446,20 @@ namespace BikeStore.Classes
                     );
                 }
 
-                // Search by Email Address
+                string phoneDigits = new string((phone ?? "").Where(char.IsDigit).ToArray());
+                if (!string.IsNullOrWhiteSpace(phoneDigits))
+                {
+                    query = query.Where(c =>
+                        c.Phone != null &&
+                        c.Phone
+                            .Replace("(", "")
+                            .Replace(")", "")
+                            .Replace("-", "")
+                            .Replace(" ", "")
+                            .Replace(".", "")
+                            .Contains(phoneDigits));
+                }
+
                 if (!string.IsNullOrWhiteSpace(emailAddress))
                 {
                     string value = emailAddress.Trim();
@@ -527,20 +469,16 @@ namespace BikeStore.Classes
                         c.EmailAddress.Contains(value));
                 }
 
-                // Retrieve matching customers
                 var dbCustomers = query
                     .OrderBy(c => c.CustomerID)
                     .ToList();
 
-                // Convert database entities to Customer objects
                 List<Customer> customers = new List<Customer>();
 
                 foreach (dbCustomer record in dbCustomers)
                 {
                     Customer customer = new Customer();
-
                     customer.LoadCustomerInfo(record);
-
                     customers.Add(customer);
                 }
 
@@ -590,13 +528,9 @@ namespace BikeStore.Classes
 
             FirstName = FirstName.Trim();
             LastName = LastName.Trim();
-
             MiddleName = string.IsNullOrWhiteSpace(MiddleName) ? null : MiddleName.Trim();
-
             EmailAddress = string.IsNullOrWhiteSpace(EmailAddress) ? null : EmailAddress.Trim();
-
             Phone = string.IsNullOrWhiteSpace(Phone) ? null : Phone.Trim();
-
             CompanyName = string.IsNullOrWhiteSpace(CompanyName) ? null : CompanyName.Trim();
         }
 

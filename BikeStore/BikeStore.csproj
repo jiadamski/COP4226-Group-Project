@@ -119,6 +119,7 @@
     <Compile Include="Classes\CustomerAddressInfo.cs" />
     <Compile Include="Classes\Order.cs" />
     <Compile Include="Classes\Person.cs" />
+    <Compile Include="Classes\Product.cs" />
     <Compile Include="Classes\User.cs" />
     <Compile Include="Customer.cs">
       <DependentUpon>BikeStoreDB.tt</DependentUpon>
@@ -173,6 +174,18 @@
     </Compile>
     <Compile Include="frmOrderManagement.Designer.cs">
       <DependentUpon>frmOrderManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmProductDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmProductDetails.Designer.cs">
+      <DependentUpon>frmProductDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmProductManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmProductManagement.Designer.cs">
+      <DependentUpon>frmProductManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="frmUserDetails.cs">
       <SubType>Form</SubType>
@@ -261,6 +274,12 @@
     <EmbeddedResource Include="frmOrderManagement.resx">
       <DependentUpon>frmOrderManagement.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmProductDetails.resx">
+      <DependentUpon>frmProductDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmProductManagement.resx">
+      <DependentUpon>frmProductManagement.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmUserDetails.resx">
       <DependentUpon>frmUserDetails.cs</DependentUpon>
     </EmbeddedResource>
@@ -324,6 +343,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <DependentUpon>BikeStore.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\error-image.jpg" />
     <None Include="Resources\shipping_status_simple.png" />
     <None Include="Resources\shipping_status_simple.ico" />
     <None Include="Resources\shipping_truck.ico" />

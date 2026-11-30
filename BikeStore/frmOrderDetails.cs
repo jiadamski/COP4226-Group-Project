@@ -711,7 +711,7 @@ namespace BikeStore
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show( "Are you sure you want to cancel? This order will be lost.", "Cancel Order", MessageBoxButtons.YesNo,  MessageBoxIcon.Question,  MessageBoxDefaultButton.Button2);
+            DialogResult result = MessageBox.Show( "Are you sure you want to cancel?", "Cancel Order", MessageBoxButtons.YesNo,  MessageBoxIcon.Question,  MessageBoxDefaultButton.Button2);
 
             if (result == DialogResult.Yes)
             {

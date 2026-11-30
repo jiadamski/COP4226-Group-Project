@@ -163,6 +163,16 @@ namespace BikeStore.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap error_image {
+            get {
+                object obj = ResourceManager.GetObject("error-image", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap exit_matched {
             get {
                 object obj = ResourceManager.GetObject("exit_matched", resourceCulture);
