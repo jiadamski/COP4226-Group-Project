@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             this.dgvError = new System.Windows.Forms.DataGridView();
             this.errorLogBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.bikeStoreDataSet = new BikeStore.BikeStoreDataSet();
             this.lblErrorLog = new System.Windows.Forms.Label();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.lblStartDate = new System.Windows.Forms.Label();
@@ -41,7 +40,6 @@
             this.dtpStartTime = new System.Windows.Forms.DateTimePicker();
             this.btnFilter = new System.Windows.Forms.Button();
             this.btnShowAll = new System.Windows.Forms.Button();
-            this.errorLogTableAdapter = new BikeStore.BikeStoreDataSetTableAdapters.ErrorLogTableAdapter();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtMessage = new System.Windows.Forms.TextBox();
             this.lblMessage = new System.Windows.Forms.Label();
@@ -56,7 +54,6 @@
             this.Message = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvError)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorLogBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bikeStoreDataSet)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -92,16 +89,6 @@
             this.dgvError.TabIndex = 0;
             this.dgvError.TabStop = false;
             this.dgvError.SelectionChanged += new System.EventHandler(this.dgvError_SelectionChanged);
-            // 
-            // errorLogBindingSource
-            // 
-            this.errorLogBindingSource.DataMember = "ErrorLog";
-            this.errorLogBindingSource.DataSource = this.bikeStoreDataSet;
-            // 
-            // bikeStoreDataSet
-            // 
-            this.bikeStoreDataSet.DataSetName = "BikeStoreDataSet";
-            this.bikeStoreDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // lblErrorLog
             // 
@@ -184,10 +171,6 @@
             this.btnShowAll.Text = "Show All";
             this.btnShowAll.UseVisualStyleBackColor = true;
             this.btnShowAll.Click += new System.EventHandler(this.btnShowAll_Click);
-            // 
-            // errorLogTableAdapter
-            // 
-            this.errorLogTableAdapter.ClearBeforeFill = true;
             // 
             // groupBox1
             // 
@@ -324,12 +307,11 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.lblErrorLog);
             this.Controls.Add(this.dgvError);
-            this.Name = "frmError";
-            this.Text = "frmError";
+            this.Name = "frmErrorLog";
+            this.Text = "Error Log";
             this.Load += new System.EventHandler(this.frmError_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvError)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorLogBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bikeStoreDataSet)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -340,9 +322,7 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dgvError;
-        private BikeStoreDataSet bikeStoreDataSet;
         private System.Windows.Forms.BindingSource errorLogBindingSource;
-        private BikeStoreDataSetTableAdapters.ErrorLogTableAdapter errorLogTableAdapter;
         private System.Windows.Forms.Label lblErrorLog;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.Label lblStartDate;

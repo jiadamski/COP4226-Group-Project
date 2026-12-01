@@ -5,7 +5,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{4150C103-474E-CE3D-A1D9-28F62EAAD114}</ProjectGuid>
+    <ProjectGuid>{F0735AC9-D4B0-4EF7-9F07-FC0BE96B0C8C}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>BikeStore</RootNamespace>
     <AssemblyName>BikeStore</AssemblyName>
@@ -115,6 +115,7 @@
       <DependentUpon>BikeStoreDB.tt</DependentUpon>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
+    <Compile Include="Classes\Error.cs" />
     <Compile Include="Classes\Customer.cs" />
     <Compile Include="Classes\CustomerAddressInfo.cs" />
     <Compile Include="Classes\Order.cs" />
@@ -150,6 +151,12 @@
     </Compile>
     <Compile Include="frmCustomerManagement.Designer.cs">
       <DependentUpon>frmCustomerManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmErrorLog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmErrorLog.Designer.cs">
+      <DependentUpon>frmErrorLog.cs</DependentUpon>
     </Compile>
     <Compile Include="frmLogin.cs">
       <SubType>Form</SubType>
@@ -261,6 +268,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmCustomerManagement.resx">
       <DependentUpon>frmCustomerManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmErrorLog.resx">
+      <DependentUpon>frmErrorLog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
