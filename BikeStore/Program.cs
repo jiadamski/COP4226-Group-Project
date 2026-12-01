@@ -16,7 +16,7 @@ namespace BikeStore
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmError());
+            Application.Run(new frmLogin());
         }
     }
 }
