@@ -53,6 +53,7 @@
             this.tsbClose = new System.Windows.Forms.ToolStripButton();
             this.statusStripOrders = new System.Windows.Forms.StatusStrip();
             this.tsslTotalOrders = new System.Windows.Forms.ToolStripStatusLabel();
+            this.tslSeparator = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsslOrderStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.dgvOrders = new System.Windows.Forms.DataGridView();
             this.grpSearch = new System.Windows.Forms.GroupBox();
@@ -105,7 +106,6 @@
             this.lblRcptSubTitle = new System.Windows.Forms.Label();
             this.lblReceiptTitle = new System.Windows.Forms.Label();
             this.lblStoreName = new System.Windows.Forms.Label();
-            this.tslSeparator = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsOrders.SuspendLayout();
             this.statusStripOrders.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
@@ -318,6 +318,12 @@
             this.tsslTotalOrders.Name = "tsslTotalOrders";
             this.tsslTotalOrders.Size = new System.Drawing.Size(77, 17);
             this.tsslTotalOrders.Text = "Total Orders: ";
+            // 
+            // tslSeparator
+            // 
+            this.tslSeparator.Name = "tslSeparator";
+            this.tslSeparator.Size = new System.Drawing.Size(10, 17);
+            this.tslSeparator.Text = "|";
             // 
             // tsslOrderStatus
             // 
@@ -875,24 +881,19 @@
             this.lblStoreName.TabIndex = 0;
             this.lblStoreName.Text = "BIKE STORE";
             // 
-            // tslSeparator
-            // 
-            this.tslSeparator.Name = "tslSeparator";
-            this.tslSeparator.Size = new System.Drawing.Size(10, 17);
-            this.tslSeparator.Text = "|";
-            // 
             // frmOrderManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1180, 861);
+            this.Controls.Add(this.dgvOrders);
             this.Controls.Add(this.pnlReceipt);
             this.Controls.Add(this.lblMsg);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.dgvOrders);
             this.Controls.Add(this.grpSearch);
             this.Controls.Add(this.statusStripOrders);
             this.Controls.Add(this.tsOrders);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;

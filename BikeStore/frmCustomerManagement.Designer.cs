@@ -398,6 +398,7 @@
             this.Controls.Add(this.grpSearchCustomer);
             this.Controls.Add(this.toolStripCustomers);
             this.Controls.Add(this.statusStripCustomers);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
