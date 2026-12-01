@@ -1,6 +1,6 @@
 ﻿namespace BikeStore
 {
-    partial class frmError
+    partial class frmErrorLog
     {
         /// <summary>
         /// Required designer variable.

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using BikeStore.Classes;
+using System;
 using System.Windows.Forms;
 
 namespace BikeStore
 {
-    public partial class frmError : Form
+    public partial class frmErrorLog : Form
     {
-        public frmError()
+        public frmErrorLog()
         {
             InitializeComponent();
         }
@@ -13,7 +14,7 @@ namespace BikeStore
         private void frmError_Load(object sender, EventArgs e)
         {
             // Load data into table
-            this.errorLogTableAdapter.Fill(this.bikeStoreDataSet.ErrorLog);
+            LoadErrorLogs();
         }
 
         private void btnFilter_Click(object sender, EventArgs e)
@@ -29,25 +30,14 @@ namespace BikeStore
             }
 
             // Find rows within range
-            try
-            {
-                this.errorLogTableAdapter.FillByTimeRange(this.bikeStoreDataSet.ErrorLog, startDate, endDate);
-
-                if (this.bikeStoreDataSet.ErrorLog.Count == 0)
-                {
-                    MessageBox.Show("No error records were found in the selected range.", "No results", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error loading filtered records: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            if (!IsValidRange(startDate, endDate)) return;
+            LoadErrorLogs(startDate, endDate, showNoResults: true);
         }
 
         private void btnShowAll_Click(object sender, EventArgs e)
         {
             // Load all records
-            this.errorLogTableAdapter.Fill(this.bikeStoreDataSet.ErrorLog);
+            LoadErrorLogs();
         }
 
         private void dgvError_SelectionChanged(object sender, EventArgs e)
@@ -84,6 +74,34 @@ namespace BikeStore
             }
 
             return true;
+        }
+
+        private void LoadErrorLogs(DateTime? startTime = null, DateTime? endTime = null, bool showNoResults = false)
+        {
+            try
+            {
+                var logs = ErrorLogRepository.GetErrorLogs(startTime, endTime);
+
+                errorLogBindingSource.DataMember = "";
+                errorLogBindingSource.DataSource = logs;
+
+                if (showNoResults && logs.Count == 0)
+                {
+                    MessageBox.Show(
+                        "No error records were found in the selected range.",
+                        "No results",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error loading records: {ex.Message}",
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }
