@@ -1073,12 +1073,20 @@ SELECT ErrorLogID, ErrorTime, UserName, ErrorNumber, ErrorSeverity, ErrorState, 
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         private void InitCommandCollection() {
-            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
+            this._commandCollection = new global::System.Data.SqlClient.SqlCommand[2];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = "SELECT ErrorLogID, ErrorTime, UserName, ErrorNumber, ErrorSeverity, ErrorState, E" +
                 "rrorProcedure, ErrorLine, ErrorMessage FROM dbo.ErrorLog";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
+            this._commandCollection[1].Connection = this.Connection;
+            this._commandCollection[1].CommandText = "SELECT ErrorLogID, ErrorTime, UserName, ErrorNumber, ErrorSeverity, ErrorState, E" +
+                "rrorProcedure, ErrorLine, ErrorMessage\r\nFROM     ErrorLog\r\nWHERE  (ErrorTime >= " +
+                "@StartTime) AND (ErrorTime <= @EndTime)\r\nORDER BY ErrorTime DESC";
+            this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@StartTime", global::System.Data.SqlDbType.DateTime, 8, global::System.Data.ParameterDirection.Input, 0, 0, "ErrorTime", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@EndTime", global::System.Data.SqlDbType.DateTime, 8, global::System.Data.ParameterDirection.Input, 0, 0, "ErrorTime", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1100,6 +1108,34 @@ SELECT ErrorLogID, ErrorTime, UserName, ErrorNumber, ErrorSeverity, ErrorState, 
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, true)]
         public virtual BikeStoreDataSet.ErrorLogDataTable GetData() {
             this.Adapter.SelectCommand = this.CommandCollection[0];
+            BikeStoreDataSet.ErrorLogDataTable dataTable = new BikeStoreDataSet.ErrorLogDataTable();
+            this.Adapter.Fill(dataTable);
+            return dataTable;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, false)]
+        public virtual int FillByTimeRange(BikeStoreDataSet.ErrorLogDataTable dataTable, System.DateTime StartTime, System.DateTime EndTime) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((System.DateTime)(StartTime));
+            this.Adapter.SelectCommand.Parameters[1].Value = ((System.DateTime)(EndTime));
+            if ((this.ClearBeforeFill == true)) {
+                dataTable.Clear();
+            }
+            int returnValue = this.Adapter.Fill(dataTable);
+            return returnValue;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, false)]
+        public virtual BikeStoreDataSet.ErrorLogDataTable GetDataByTimeRange(System.DateTime StartTime, System.DateTime EndTime) {
+            this.Adapter.SelectCommand = this.CommandCollection[1];
+            this.Adapter.SelectCommand.Parameters[0].Value = ((System.DateTime)(StartTime));
+            this.Adapter.SelectCommand.Parameters[1].Value = ((System.DateTime)(EndTime));
             BikeStoreDataSet.ErrorLogDataTable dataTable = new BikeStoreDataSet.ErrorLogDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;
