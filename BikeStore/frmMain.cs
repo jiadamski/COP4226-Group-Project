@@ -117,5 +117,13 @@ namespace BikeStore
                 productMgnt.ShowDialog(this);
             }
         }
+
+        private void errorLogToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (frmErrorLog errorLog = new frmErrorLog())
+            {
+                errorLog.ShowDialog(this);
+            }
+        }
     }
 }
