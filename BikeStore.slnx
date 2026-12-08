@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="BikeStore/BikeStore.csproj" Id="f0735ac9-d4b0-4ef7-9f07-fc0be96b0c8c" />
+  <Project Path="BikeStoreUI/BikeStoreUI.csproj" Id="4150c103-474e-ce3d-a1d9-28f62eaad114" />
+  <Project Path="BikeStoreBO/BikeStoreBO.csproj" Id="cbfb5300-0483-4066-818a-50f2a518c407" />
+  <Project Path="BikeStoreDO/BikeStoreDO.csproj" Id="e2c5f689-8364-472b-8aa1-41c04d7aae48" />
 </Solution>
